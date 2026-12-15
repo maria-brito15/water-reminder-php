@@ -1,139 +1,90 @@
-# 💧 Water Reminder
+# Water Reminder
 
-> Versão em Português  
-[Clique Aqui!](README_pt.md)
+**Português** · [English](README.en.md)
 
-## 📚 Overview
+Aplicação web que ajuda a manter o hábito de beber água: registra cada gole, calcula o próximo lembrete e conta os dias seguidos com a meta cumprida. Foi criada para aprender back-end com PHP.
 
-**Water Reminder** is a hydration tracking website that helps users maintain a healthy water intake routine. It logs the time of each drink, calculates the best time for the next sip based on a personalized interval, and keeps the user informed — encouraging well-being and consistent habits.
+![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
+![Bootstrap 5.3](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
 
-This project was designed and developed with a focus on learning **back-end with PHP**, serving as a practical experiment to apply concepts such as file manipulation, sessions, authentication, and business logic in a real context.
+> **Status:** projeto de estudo, não recomendado para produção. O login automático guarda um hash em cookie, o que não é seguro em aplicações reais.
 
-> This code was created for learning and personal development purposes. I'm more than happy if you use it as a base for your own studies, but I kindly ask that you give proper credit. Respecting each other's work and effort strengthens our dev community. 
+## Funcionalidades
 
-## 📲 Features
+- Cadastro, login e perfil de usuário
+- Registro do horário do último gole
+- Cálculo do próximo lembrete pelo intervalo escolhido
+- Contagem de dias seguidos com a meta cumprida
+- Layout adaptado a celular e computador
 
-* Logs the user's last sip of water.
-* Automatically calculates the next reminder time based on a user-defined interval.
-* Tracks streaks (consecutive days meeting the hydration goal).
-* Allows secure user registration, login, and authentication.
-* Provides a profile page for users to track their personal data.
-* Fully responsive interface, working well on both mobile devices and desktops.
-* Backend structured in PHP classes that handle authentication, registration, user data, and reminders.
-* Uses a JSON file (`db.json`) as a simulated database for lightweight and efficient data storage.
-* Simple and practical application focused on creating a healthy hydration habit.
+## Tecnologias
 
-#### ⚠️ Cookie Hash Security Disclaimer
+| Camada | Escolha |
+|---|---|
+| Back-end | PHP, organizado em classes |
+| Interface | HTML e Bootstrap |
+| Dados | Arquivo `db/db.json` |
 
-In this project, the password hash may be visible in the browser cookies. I know this isn't secure for real-world applications, as exposing hashes in cookies could make attacks easier.
+## Como executar
 
-However, this is purely a learning project and not meant for production or handling sensitive data.
-The main goal is to understand programming logic and basic authentication, not to implement robust security.
-
-For real-world projects, always protect sensitive data properly — use secure tokens, HTTPS, and follow best security practices.
-
-## 🛠️ Technologies Used
-
-### ⚙️ **PHP**
-
-PHP (Hypertext Preprocessor) is a widely-used server-side language for building dynamic web applications. In Water Reminder, PHP is responsible for all the back-end logic, including user authentication, session management, file reading and writing, reminder calculations, and hydration tracking. The project was designed as a hands-on learning experience, applying essential PHP concepts in a realistic scenario.
-
-### 💻 **HTML + Bootstrap**
-
-The entire interface was built using HTML and the Bootstrap framework — 100% of the styling and visual components rely solely on Bootstrap, with no custom CSS. The application is fully responsive, adapting automatically to different screen sizes (mobile, tablet, and desktop) to ensure a smooth user experience across all devices.
-
-### 📖 **db.json**
-
-The system uses a `db.json` file as a simulated database. This file stores persistent data such as user information, water intake times, and reminder settings. While it’s not a traditional relational database, it allows effective simulation of read/write operations, making it perfect for educational and prototyping purposes.
-
-#### Data Model Example
-
-```json
-[
-    {
-        "id": 1,
-        "nome": "Maria",
-        "email": "maria@example.com",
-        "senha": "$2y$10$\/nAx3hfS.4omPjuUFSrWwuBGZs.eZTQtUnY9WNf76aILdeXDP3puy",
-        "intervalo": 10800,
-        "streak": 1,
-        "ultimoGole": "2025-08-07 18:05:46"
-    }
-]
+```bash
+git clone https://github.com/maria-brito15/water-reminder-php.git
+cd water-reminder-php
 ```
 
-## 🗃️ Main Folder Structure
-
-```
-└── 📁water-reminder-app
-    └── 📁css
-        ├── custom.css (empty)
-    └── 📁db
-        ├── db.json
-    └── 📁includes
-        ├── footer.php
-        ├── header.php
-    └── 📁pages
-        ├── dashboard.php
-        ├── index.php
-        ├── login.php
-        ├── logout.php
-        ├── profile.php
-        ├── register.php
-    └── 📁php
-        ├── Database.php
-        ├── Login.php
-        ├── Registro.php
-        ├── Streak.php
-        ├── Usuario.php
-    └── 📁prints
-        (...)
+```bash
+php -S localhost:8000
 ```
 
-### 📌 Details
+Abra `http://localhost:8000/pages/index.php`. O PHP precisa de permissão de escrita em `db/db.json`.
 
-* The **`includes/`** folder stores files that are reused across multiple pages. This avoids code repetition, ensures visual consistency, and makes layout updates much easier — any change here is automatically reflected throughout the system.
+## Estrutura do projeto
 
-* The **`pages/`** folder contains all the visible and interactive pages of the application. Each PHP file here represents a route or a UI feature, such as login, register, dashboard, user profile, and logout. These pages manage navigation flow, display data to users, and interact with the core logic classes.
+```
+pages/      # páginas: início, login, cadastro, painel, perfil e saída
+php/        # classes de login, registro, usuário, sequência de dias e dados
+includes/   # cabeçalho e rodapé
+db/         # dados em JSON
+prints/     # imagens das telas
+```
 
-* The **`php/`** folder holds all the business logic classes. These files contain methods for login, registration, user data handling, streak tracking, and interaction with `db.json`. This abstraction keeps the pages in the `pages/` folder clean and organized by delegating data processing to specialized classes.
+## Telas
 
-## 🎛️ Interface
+**Página inicial**
 
-### 💻📱 Desktop & Mobile
+<p align="center">
+  <img src="prints/inicio_desktop.png" alt="Página inicial (computador)" height="300" />
+  <img src="prints/inicio_mobile.png" alt="Página inicial (celular)" height="300" />
+</p>
 
-#### Home Page
+**Painel**
 
-<div style="display: flex; flex-direction: row; gap: 20px; align-items: center;">
-    <img src="./prints/inicio_desktop.png" style="height: 325px; object-fit: contain;">
-    <img src="./prints/inicio_mobile.png" style="height: 325px; object-fit: contain;">
-</div>
+<p align="center">
+  <img src="prints/dashboard_desktop.png" alt="Painel (computador)" height="300" />
+  <img src="prints/dashboard_mobile.png" alt="Painel (celular)" height="300" />
+</p>
 
-#### Dashboard
+**Perfil**
 
-<div style="display: flex; flex-direction: row; gap: 20px; align-items: center;">
-    <img src="./prints/dashboard_desktop.png" style="height: 325px; object-fit: contain;">
-    <img src="./prints/dashboard_mobile.png" style="height: 325px; object-fit: contain;">
-</div>
+<p align="center">
+  <img src="prints/perfil_desktop.png" alt="Perfil (computador)" height="300" />
+  <img src="prints/perfil_mobile.png" alt="Perfil (celular)" height="300" />
+</p>
 
-#### Profile
+**Cadastro**
 
-<div style="display: flex; flex-direction: row; gap: 20px; align-items: center;">
-    <img src="./prints/perfil_desktop.png" style="height: 420px; object-fit: contain;">
-    <img src="./prints/perfil_mobile.png" style="height: 420px; object-fit: contain;">
-</div>
+<p align="center">
+  <img src="prints/registro_desktop.png" alt="Cadastro (computador)" height="300" />
+  <img src="prints/registro_mobile.png" alt="Cadastro (celular)" height="300" />
+</p>
 
-#### Registration
+**Login**
 
-<div style="display: flex; flex-direction: row; gap: 20px; align-items: center;">
-    <img src="./prints/registro_desktop.png" style="height: 325px; object-fit: contain;">
-    <img src="./prints/registro_mobile.png" style="height: 325px; object-fit: contain;">
-</div>
+<p align="center">
+  <img src="prints/login_desktop.png" alt="Login (computador)" height="300" />
+  <img src="prints/login_mobile.png" alt="Login (celular)" height="300" />
+</p>
 
-#### Login
+---
 
-<div style="display: flex; flex-direction: row; gap: 20px; align-items: center;">
-    <img src="./prints/login_desktop.png" style="height: 325px; object-fit: contain;">
-    <img src="./prints/login_mobile.png" style="height: 325px; object-fit: contain;">
-</div>
-
+Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/)
