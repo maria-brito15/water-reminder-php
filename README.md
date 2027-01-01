@@ -88,3 +88,5 @@ prints/     # imagens das telas
 ---
 
 Desenvolvido por [Maria Brito](https://dudabrito.netlify.app/)
+
+Se este projeto te ajudou, [me paga um café no Ko-fi](https://ko-fi.com/dudapbrt) ☕
